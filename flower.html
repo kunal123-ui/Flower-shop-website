@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooms & Buds - Flower Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4CAF50;
+            --secondary: #E91E63;
+            --accent: #9C27B0;
+            --light: #f8f9fa;
+            --dark: #2E4053;
+            --success: #28a745;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 50px;
+            padding: 8px 15px;
+            margin-right: 15px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 0 10px;
+            width: 150px;
+        }
+
+        .cart-btn, .auth-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #D81B60;
+            transform: translateY(-2px);
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .product-img i {
+            position: relative;
+            z-index: 2;
+        }
+
+        .rose-bg::before { background: linear-gradient(45deg, #c62828, #e57373); }
+        .tulip-bg::before { background: linear-gradient(45deg, #7b1fa2, #ba68c8); }
+        .sunflower-bg::before { background: linear-gradient(45deg, #f9a825, #ffd54f); }
+        .orchid-bg::before { background: linear-gradient(45deg, #6a1b9a, #ce93d8); }
+        .daisy-bg::before { background: linear-gradient(45deg, #fdd835, #fff176); }
+        .lily-bg::before { background: linear-gradient(45deg, #f48fb1, #f8bbd9); }
+        .carnation-bg::before { background: linear-gradient(45deg, #ec407a, #f48fb1); }
+        .iris-bg::before { background: linear-gradient(45deg, #5e35b1, #9575cd); }
+        .peony-bg::before { background: linear-gradient(45deg, #d81b60, #f06292); }
+        .marigold-bg::before { background: linear-gradient(45deg, #ff9800, #ffb74d); }
+        .jasmine-bg::before { background: linear-gradient(45deg, #fbc02d, #fff176); }
+        .hydrangea-bg::before { background: linear-gradient(45deg, #0288d1, #4fc3f7); }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-action {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #388E3C;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Authentication Modal */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .auth-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .close-auth {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-item-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .cart-item-content {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            color: #dc3545;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #218838;
+        }
+
+        /* Product Detail Page */
+        .product-detail {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .product-detail.active {
+            display: block;
+        }
+
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .detail-image {
+            flex: 1;
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .detail-price {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .detail-description {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .detail-features {
+            margin-bottom: 20px;
+        }
+
+        .detail-features ul {
+            list-style: none;
+        }
+
+        .detail-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-features i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: #f5f5f5;
+            border: none;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 40px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cart-modal {
+                width: 300px;
+            }
+            
+            .detail-container {
+                flex-direction: column;
+            }
+            
+            .detail-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" id="homeLink">
+                    <i class="fas fa-seedling"></i>
+                    Blooms & Buds
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="bouquets">Bouquets</a></li>
+                        <li><a href="#" class="nav-link" data-page="plants">Plants</a></li>
+                        <li><a href="#" class="nav-link" data-page="occasions">Occasions</a></li>
+                        <li><a href="#" class="nav-link" data-page="sale">Sale</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="auth-btn" id="authBtn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section class="page-content active" id="home-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Spring Flower Collection</h1>
+                <p>Bring the beauty of nature into your home with our fresh and vibrant flowers. Special 25% off on all seasonal bouquets.</p>
+                <a href="#" class="btn">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="container">
+            <div class="categories">
+                <button class="category-btn active">All Flowers</button>
+                <button class="category-btn">Roses</button>
+                <button class="category-btn">Tulips</button>
+                <button class="category-btn">Lilies</button>
+                <button class="category-btn">Orchids</button>
+                <button class="category-btn">Seasonal</button>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="container">
+            <h2 class="section-title">Popular Flowers</h2>
+            <div class="products">
+                <!-- Rose -->
+                <div class="product" data-product="rose">
+                    <div class="product-img rose-bg">
+                        <i class="fas fa-rose"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Red Roses Bouquet</h3>
+                        <p class="product-price">$39.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tulip -->
+                <div class="product" data-product="tulip">
+                    <div class="product-img tulip-bg">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Tulip Collection</h3>
+                        <p class="product-price">$32.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sunflower -->
+                <div class="product" data-product="sunflower">
+                    <div class="product-img sunflower-bg">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Sunflower Bundle</h3>
+                        <p class="product-price">$28.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Orchid -->
+                <div class="product" data-product="orchid">
+                    <div class="product-img orchid-bg">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Orchid Plant</h3>
+                        <p class="product-price">$45.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flower List -->
+        <section class="container">
+            <h2 class="section-title">Complete Flower List</h2>
+            <div class="products">
+                <!-- Flower 1 -->
+                <div class="product" data-product="rose">
+                    <div class="product-img rose-bg">
+                        <i class="fas fa-rose"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Rose</h3>
+                        <p class="product-price">$29.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 2 -->
+                <div class="product" data-product="tulip">
+                    <div class="product-img tulip-bg">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Tulip</h3>
+                        <p class="product-price">$22.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 3 -->
+                <div class="product" data-product="sunflower">
+                    <div class="product-img sunflower-bg">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Sunflower</h3>
+                        <p class="product-price">$26.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 4 -->
+                <div class="product" data-product="orchid">
+                    <div class="product-img orchid-bg">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Orchid</h3>
+                        <p class="product-price">$42.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 5 -->
+                <div class="product" data-product="daisy">
+                    <div class="product-img daisy-bg">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Daisy</h3>
+                        <p class="product-price">$19.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 6 -->
+                <div class="product" data-product="lily">
+                    <div class="product-img lily-bg">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Lily</h3>
+                        <p class="product-price">$34.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 7 -->
+                <div class="product" data-product="carnation">
+                    <div class="product-img carnation-bg">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Carnation</h3>
+                        <p class="product-price">$24.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 8 -->
+                <div class="product" data-product="iris">
+                    <div class="product-img iris-bg">
+                        <i class="fas fa-feather"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Iris</h3>
+                        <p class="product-price">$27.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 9 -->
+                <div class="product" data-product="peony">
+                    <div class="product-img peony-bg">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Peony</h3>
+                        <p class="product-price">$38.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 10 -->
+                <div class="product" data-product="marigold">
+                    <div class="product-img marigold-bg">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Marigold</h3>
+                        <p class="product-price">$21.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 11 -->
+                <div class="product" data-product="jasmine">
+                    <div class="product-img jasmine-bg">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Jasmine</h3>
+                        <p class="product-price">$31.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flower 12 -->
+                <div class="product" data-product="hydrangea">
+                    <div class="product-img hydrangea-bg">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Hydrangea</h3>
+                        <p class="product-price">$36.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Bouquets Page -->
+    <section class="page-content" id="bouquets-page">
+        <div class="container">
+            <h2 class="section-title">Bouquets</h2>
+            <p>Discover our beautiful flower bouquets, perfect for any occasion. Each bouquet is carefully arranged by our expert florists.</p>
+            
+            <div class="products">
+                <!-- Bouquet 1 -->
+                <div class="product" data-product="rose">
+                    <div class="product-img rose-bg">
+                        <i class="fas fa-rose"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Romantic Roses Bouquet</h3>
+                        <p class="product-price">$49.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bouquet 2 -->
+                <div class="product" data-product="mixed">
+                    <div class="product-img" style="background: linear-gradient(45deg, #4CAF50, #E91E63);">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Mixed Birthday Bouquet</h3>
+                        <p class="product-price">$39.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bouquet 3 -->
+                <div class="product" data-product="lily">
+                    <div class="product-img lily-bg">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Elegant Lily Bouquet</h3>
+                        <p class="product-price">$45.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plants Page -->
+    <section class="page-content" id="plants-page">
+        <div class="container">
+            <h2 class="section-title">Plants</h2>
+            <p>Bring nature indoors with our selection of beautiful indoor plants. Perfect for home or office decoration.</p>
+            
+            <div class="products">
+                <!-- Plant 1 -->
+                <div class="product" data-product="orchid">
+                    <div class="product-img orchid-bg">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Orchid Plant</h3>
+                        <p class="product-price">$45.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plant 2 -->
+                <div class="product" data-product="succulent">
+                    <div class="product-img" style="background: linear-gradient(45deg, #8BC34A, #4CAF50);">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Succulent Collection</h3>
+                        <p class="product-price">$29.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plant 3 -->
+                <div class="product" data-product="bonsai">
+                    <div class="product-img" style="background: linear-gradient(45deg, #795548, #5D4037);">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Bonsai Tree</h3>
+                        <p class="product-price">$59.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Occasions Page -->
+    <section class="page-content" id="occasions-page">
+        <div class="container">
+            <h2 class="section-title">Occasions</h2>
+            <p>Find the perfect flowers for any special occasion. We have arrangements for birthdays, anniversaries, weddings, and more.</p>
+            
+            <div class="categories">
+                <button class="category-btn active">All Occasions</button>
+                <button class="category-btn">Birthday</button>
+                <button class="category-btn">Anniversary</button>
+                <button class="category-btn">Wedding</button>
+                <button class="category-btn">Sympathy</button>
+                <button class="category-btn">Congratulations</button>
+            </div>
+            
+            <div class="products">
+                <!-- Occasion 1 -->
+                <div class="product" data-product="rose">
+                    <div class="product-img rose-bg">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Birthday Roses</h3>
+                        <p class="product-price">$39.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Occasion 2 -->
+                <div class="product" data-product="lily">
+                    <div class="product-img lily-bg">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Anniversary Lilies</h3>
+                        <p class="product-price">$49.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Occasion 3 -->
+                <div class="product" data-product="mixed">
+                    <div class="product-img" style="background: linear-gradient(45deg, #9C27B0, #E91E63);">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Wedding Bouquet</h3>
+                        <p class="product-price">$79.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sale Page -->
+    <section class="page-content" id="sale-page">
+        <div class="container">
+            <h2 class="section-title">Sale</h2>
+            <p>Take advantage of our special offers and discounts. Limited time only!</p>
+            
+            <div class="products">
+                <!-- Sale 1 -->
+                <div class="product" data-product="tulip">
+                    <div class="product-img tulip-bg">
+                        <i class="fas fa-spa"></i>
+                        <span class="sale-badge" style="position: absolute; top: 10px; right: 10px; background: var(--secondary); color: white; padding: 5px 10px; border-radius: 5px;">25% OFF</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Tulip Collection</h3>
+                        <p class="product-price"><span style="text-decoration: line-through; color: #999; margin-right: 10px;">$43.99</span> $32.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale 2 -->
+                <div class="product" data-product="daisy">
+                    <div class="product-img daisy-bg">
+                        <i class="fas fa-certificate"></i>
+                        <span class="sale-badge" style="position: absolute; top: 10px; right: 10px; background: var(--secondary); color: white; padding: 5px 10px; border-radius: 5px;">30% OFF</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Daisy Bouquet</h3>
+                        <p class="product-price"><span style="text-decoration: line-through; color: #999; margin-right: 10px;">$28.99</span> $19.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale 3 -->
+                <div class="product" data-product="carnation">
+                    <div class="product-img carnation-bg">
+                        <i class="fas fa-star"></i>
+                        <span class="sale-badge" style="position: absolute; top: 10px; right: 10px; background: var(--secondary); color: white; padding: 5px 10px; border-radius: 5px;">20% OFF</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Carnation Bundle</h3>
+                        <p class="product-price"><span style="text-decoration: line-through; color: #999; margin-right: 10px;">$31.99</span> $24.99</p>
+                        <div class="product-action">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Pages -->
+    <section class="product-detail" id="rose-detail">
+        <div class="container">
+            <button class="back-btn" onclick="hideProductDetail()"><i class="fas fa-arrow-left"></i> Back to Products</button>
+            
+            <div class="detail-container">
+                <div class="detail-image rose-bg">
+                    <i class="fas fa-rose"></i>
+                </div>
+                <div class="detail-content">
+                    <h1 class="detail-title">Red Roses Bouquet</h1>
+                    <p class="detail-price">$39.99</p>
+                    <p class="detail-description">Our premium red roses bouquet is the perfect expression of love and passion. Each rose is hand-selected for its vibrant color and perfect bloom. This arrangement comes with 12 long-stemmed roses and complementary greenery.</p>
+                    
+                    <div class="detail-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 12 long-stemmed red roses</li>
+                            <li><i class="fas fa-check"></i> Fresh greenery accent</li>
+                            <li><i class="fas fa-check"></i> Elegant gift wrapping</li>
+                            <li><i class="fas fa-check"></i> Free delivery within 5 miles</li>
+                            <li><i class="fas fa-check"></i> Care instructions included</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn">-</button>
+                            <input type="text" class="quantity-input" value="1">
+                            <button class="quantity-btn">+</button>
+                        </div>
+                        <button class="add-to-cart" style="padding: 12px 25px;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Repeat similar product detail sections for other flowers -->
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <button class="close-auth" id="closeAuth">&times;</button>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Login</div>
+                <div class="auth-tab" data-tab="register">Register</div>
+            </div>
+            
+            <div class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your password">
+                </div>
+                
+                <button class="auth-submit">Login</button>
+            </div>
+            
+            <div class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="Your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" placeholder="Confirm your password">
+                </div>
+                
+                <button class="auth-submit">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        
+        <div class="cart-items">
+            <!-- Cart Item 1 -->
+            <div class="cart-item">
+                <div class="cart-item-img rose-bg">
+                    <i class="fas fa-rose"></i>
+                </div>
+                <div class="cart-item-content">
+                    <h3 class="cart-item-title">Red Roses Bouquet</h3>
+                    <p class="cart-item-price">$39.99 × 1</p>
+                </div>
+                <button class="cart-item-remove">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            
+            <!-- Cart Item 2 -->
+            <div class="cart-item">
+                <div class="cart-item-img tulip-bg">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="cart-item-content">
+                    <h3 class="cart-item-title">Tulip Collection</h3>
+                    <p class="cart-item-price">$32.99 × 1</p>
+                </div>
+                <button class="cart-item-remove">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            
+            <!-- Cart Item 3 -->
+            <div class="cart-item">
+                <div class="cart-item-img orchid-bg">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="cart-item-content">
+                    <h3 class="cart-item-title">Orchid Plant</h3>
+                    <p class="cart-item-price">$45.99 × 1</p>
+                </div>
+                <button class="cart-item-remove">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="cart-total">
+            Total: $118.97
+        </div>
+        
+        <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">Fresh Flowers</a></li>
+                        <li><a href="#">Potted Plants</a></li>
+                        <li><a href="#">Dried Flowers</a></li>
+                        <li><a href="#">Special Occasions</a></li>
+                        <li><a href="#">Gift Baskets</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Delivery Information</a></li>
+                        <li><a href="#">Flower Care Guide</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p>Subscribe to our newsletter</p>
+                    <div class="search-box" style="margin-top: 10px;">
+                        <input type="text" placeholder="Your email">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Blooms & Buds. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+        const homeLink = document.getElementById('homeLink');
+        
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = `${e.target.dataset.page}-page`;
+                showPage(pageId);
+            });
+        });
+        
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home-page');
+        });
+        
+        // Authentication Modal
+        const authBtn = document.getElementById('authBtn');
+        const authModal = document.getElementById('authModal');
+        const closeAuth = document.getElementById('closeAuth');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        
+        authBtn.addEventListener('click', () => {
+            authModal.classList.add('active');
+        });
+        
+        closeAuth.addEventListener('click', () => {
+            authModal.classList.remove('active');
+        });
+        
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                
+                authTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                authForms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `${tabId}-form`) {
+                        form.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Cart functionality
+        const cartBtn = document.getElementById('cartBtn');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        
+        cartBtn.addEventListener('click', () => {
+            cartModal.classList.add('open');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+        });
+        
+        // Add to cart buttons
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const count = document.querySelector('.cart-count');
+                count.textContent = parseInt(count.textContent) + 1;
+                
+                // Show confirmation
+                button.textContent = 'Added!';
+                setTimeout(() => {
+                    button.textContent = 'Add to Cart';
+                }, 1500);
+            });
+        });
+        
+        // Remove items from cart
+        const removeButtons = document.querySelectorAll('.cart-item-remove');
+        removeButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const item = e.target.closest('.cart-item');
+                item.remove();
+                
+                // Update cart count
+                const count = document.querySelector('.cart-count');
+                count.textContent = parseInt(count.textContent) - 1;
+            });
+        });
+
+        // Category buttons
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+        
+        // Product detail pages
+        const products = document.querySelectorAll('.product');
+        const productDetail = document.querySelector('.product-detail');
+        
+        function showProductDetail(productId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show product detail page
+            document.getElementById(`${productId}-detail`).classList.add('active');
+        }
+        
+        function hideProductDetail() {
+            // Hide product detail page
+            document.querySelector('.product-detail.active').classList.remove('active');
+            
+            // Show home page
+            showPage('home-page');
+        }
+        
+        products.forEach(product => {
+            product.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('add-to-cart') && 
+                    !e.target.classList.contains('fa-heart') && 
+                    e.target.tagName !== 'BUTTON' && 
+                    e.target.tagName !== 'I') {
+                    const productId = product.dataset.product;
+                    showProductDetail(productId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
